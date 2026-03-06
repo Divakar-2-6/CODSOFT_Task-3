@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Modern Alarm Clock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="header">
+                <h2>Alarms</h2>
+            </div>
+            
+            <div class="clock-display">
+                <div id="current-time" class="time">00:00:00</div>
+                <div id="current-date" class="date">Loading date...</div>
+            </div>
+
+            <div class="alarms-list" id="alarms-list">
+                <!-- Alarms will be populated here -->
+                <div class="empty-state">No alarms set</div>
+            </div>
+
+            <button class="fab" id="add-alarm-btn" aria-label="Add Alarm">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+
+        <!-- Alarm Setting Screen -->
+        <div id="setting-screen" class="screen">
+            <div class="header">
+                <button class="icon-btn" id="cancel-btn"><i class="fas fa-arrow-left"></i></button>
+                <h2 id="setting-title">Add Alarm</h2>
+                <div style="width: 40px;"></div> <!-- Spacer -->
+            </div>
+
+            <form id="alarm-form" class="setting-form">
+                <div class="form-group time-picker-wrapper">
+                    <input type="time" id="alarm-time" required>
+                </div>
+
+                <div class="form-group setting-card">
+                    <label for="alarm-tone">Alarm Sound</label>
+                    <select id="alarm-tone">
+                        <option value="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3">Digital Bell</option>
+                        <option value="https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3">Retro Beep</option>
+                        <option value="https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3">Classic Clock</option>
+                    </select>
+                </div>
+
+                <div class="form-group setting-card">
+                    <label>Repeat Settings</label>
+                    <div class="days-selector">
+                        <label class="day-checkbox"><input type="checkbox" value="0"><span>Su</span></label>
+                        <label class="day-checkbox"><input type="checkbox" value="1"><span>Mo</span></label>
+                        <label class="day-checkbox"><input type="checkbox" value="2"><span>Tu</span></label>
+                        <label class="day-checkbox"><input type="checkbox" value="3"><span>We</span></label>
+                        <label class="day-checkbox"><input type="checkbox" value="4"><span>Th</span></label>
+                        <label class="day-checkbox"><input type="checkbox" value="5"><span>Fr</span></label>
+                        <label class="day-checkbox"><input type="checkbox" value="6"><span>Sa</span></label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="save-btn">Save Alarm</button>
+                    <button type="button" class="btn btn-danger hidden" id="delete-btn">Delete Alarm</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Alarm Ringing Notification Screen -->
+        <div id="ring-screen" class="screen">
+            <div class="ring-pulse">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="ring-time" id="ring-time-display">00:00</div>
+            <div class="ring-date" id="ring-date-display">Monday, Jan 1</div>
+            
+            <div class="ring-actions">
+                <button class="btn btn-snooze" id="snooze-btn">
+                    <span>Snooze (5m)</span>
+                </button>
+                <div class="swipe-dismiss-wrapper">
+                    <button class="btn btn-dismiss" id="dismiss-btn">
+                        <i class="fas fa-power-off"></i>
+                        <span>Dismiss</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="alarm-audio" loop></audio>
+    <script src="script.js"></script>
+</body>
+</html>
